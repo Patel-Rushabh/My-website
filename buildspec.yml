@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18  # Or whatever runtime you need; for static site, this is optional
+  pre_build:
+    commands:
+      - echo "Starting pre-build phase..."
+  build:
+    commands:
+      - echo "Build started on `date`"
+      - echo "No compilation needed for static site; just packaging files"
+  post_build:
+    commands:
+      - echo "Build completed on `date`"
+
+artifacts:
+  files:
+    - '**/*'  # Include all files in the repo
+  discard-paths: no  # Preserve directory structure in the artifact ZIP
+  name: sample-website-artifact.zip
